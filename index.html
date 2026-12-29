@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Interaktive technische 3D-Ausstellung: Audi A3 8L Facelift (Bj. 2000–2001), 1.9 TDI, Dreitürer. Freebar drehen, Explosionszeichnung, Röntgenmodus, technische Daten. Unabhängige Visualisierung." />
+  <meta name="theme-color" content="#0a0c12" />
+  <title>Audi A3 8L · Facelift 2000–2001 · Interaktive 3D-Technikausstellung</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23bb0a30' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e8e8ec' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="./assets/img/hero-front.webp" type="image/webp" />
+</head>
+<body>
+  <!-- Ladebildaermung -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-rings"><span></span><span></span><span></span><span></span></div>
+      <p class="loader-text">Technikausstellung wird geladen…</p>
+      <div class="loader-bar"><div id="loader-progress"></div></div>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#top" aria-label="Zum Seitenanfang">
+      <span class="nav-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="nav-title">A3&nbsp;8L <em>Facelift</em></span>
+    </a>
+    <nav class="nav-links" aria-label="Hauptnavigation">
+      <a href="#viewer">3D-Viewer</a>
+      <a href="#daten">Fahrzeug</a>
+      <a href="#bauteile">Bauteile</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#video">Video</a>
+      <a href="#technik">Technik</a>
+      <a href="#historie">Historie</a>
+    </nav>
+    <button class="nav-cta" id="btn-explode-nav" type="button">Fahrzeug zerlegen</button>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO / 3D-VIEWER ============ -->
+    <section class="hero" id="viewer" aria-label="Interaktives 3D-Fahrzeug">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div id="canvas-wrap" class="canvas-wrap">
+        <div id="three-loading" class="three-loading"><span class="spinner"></span><p>3D-Fahrzeug wird gebaut…</p></div>
+        <div id="canvas-container"></div>
+        <div id="labels"></div>
+      </div>
+
+      <div class="hero-overlay" id="hero-overlay">
+        <p class="hero-kicker">Unabhängige technische Visualisierung</p>
+        <h1 class="hero-title">Audi A3 <span>8L</span></h1>
+        <p class="hero-sub">Facelift · Baujahr 2000–2001 · 1.9 TDI · Dreitürer</p>
+        <p class="hero-hint" id="hero-hint">Ziehen zum Drehen · Scrollen zum Zoomen · Bauteile anklicken</p>
+      </div>
+
+      <!-- Rueckseitige Info bei Bauteilauswahl -->
+      <aside class="part-panel" id="part-panel" hidden aria-live="polite">
+        <button class="part-close" id="part-close" type="button" aria-label="Schließen">×</button>
+        <p class="part-group" id="part-group"></p>
+        <h2 class="part-name" id="part-name"></h2>
+        <p class="part-func" id="part-func"></p>
+        <dl class="part-meta">
+          <div><dt>Position</dt><dd id="part-pos"></dd></div>
+          <div><dt>Baugruppe</dt><dd id="part-ba-group"></dd></div>
+        </dl>
+        <p class="part-detail" id="part-detail"></p>
+        <button class="btn btn-ghost" id="part-focus" type="button">Detailansicht</button>
+      </aside>
+
+      <!-- Steuerungs-Dock -->
+      <div class="dock" id="dock" role="toolbar" aria-label="3D-Steuerung">
+        <div class="dock-group" role="group" aria-label="Ansichten">
+          <button class="dock-btn" data-view="normal" type="button" title="Normale Ansicht">Normal</button>
+          <button class="dock-btn" data-view="transparent" type="button" title="Transparente Karosserie">Transparent</button>
+          <button class="dock-btn" data-view="xray" type="button" title="Röntgenansicht">Röntgen</button>
+          <button class="dock-btn" data-view="engine" type="button" title="Motoransicht">Motor</button>
+          <button class="dock-btn" data-view="suspension" type="button" title="Fahrwerksansicht">Fahrwerk</button>
+          <button class="dock-btn" data-view="interior" type="button" title="Innenraumansicht">Innenraum</button>
+          <button class="dock-btn" data-view="underbody" type="button" title="Unterbodenansicht">Unterboden</button>
+          <button class="dock-btn" data-view="wireframe" type="button" title="Drahtgitteransicht">Gitter</button>
+          <button class="dock-btn" data-view="labels" type="button" title="Beschriftete Ansicht">Labels</button>
+        </div>
+        <div class="dock-sep" aria-hidden="true"></div>
+        <div class="dock-group dock-explode" role="group" aria-label="Explosionszeichnung">
+          <button class="dock-btn dock-explode-btn" id="btn-explode" type="button" title="Automatisch zerlegen / zusammensetzen">⚙ Zerlegen</button>
+          <label class="dock-slider">
+            <span>0&nbsp;%</span>
+            <input id="explode-slider" type="range" min="0" max="100" value="0" step="0.5" aria-label="Explosionsgrad in Prozent" />
+            <span>100&nbsp;%</span>
+          </label>
+          <output id="explode-value" for="explode-slider">0&nbsp;%</output>
+        </div>
+        <div class="dock-sep" aria-hidden="true"></div>
+        <div class="dock-group" role="group" aria-label="Fahrzeugaktionen">
+          <button class="dock-btn" id="btn-doors" type="button" title="Türen öffnen/schließen">Türen</button>
+          <button class="dock-btn" id="btn-hood" type="button" title="Motorhaube öffnen/schließen">Haube</button>
+          <button class="dock-btn" id="btn-tailgate" type="button" title="Heckklappe öffnen/schließen">Heck</button>
+          <button class="dock-btn" id="btn-lights" type="button" title="Beleuchtung ein/aus" aria-pressed="false">Licht</button>
+        </div>
+        <div class="dock-sep" aria-hidden="true"></div>
+        <div class="dock-group dock-colors" role="group" aria-label="Fahrzeugfarbe">
+          <button class="swatch" data-color="#c7ccd4" style="--c:#c7ccd4" type="button" title="Diamentgrau" aria-label="Farbe Diamentgrau"></button>
+          <button class="swatch" data-color="#14161a" style="--c:#14161a" type="button" title="Schwarz" aria-label="Farbe Schwarz"></button>
+          <button class="swatch" data-color="#8d939c" style="--c:#8d939c" type="button" title="Titangrau" aria-label="Farbe Titangrau"></button>
+          <button class="swatch" data-color="#1f3a5f" style="--c:#1f3a5f" type="button" title="Atlantikblau" aria-label="Farbe Atlantikblau"></button>
+          <button class="swatch" data-color="#5a1e1e" style="--c:#5a1e1e" type="button" title="Tornadorot" aria-label="Farbe Tornadoot"></button>
+          <button class="swatch" data-color="#e8e4d9" style="--c:#e8e4d9" type="button" title="Tornado Beige" aria-label="Farbe Tornado Beige"></button>
+        </div>
+        <div class="dock-sep" aria-hidden="true"></div>
+        <div class="dock-group dock-cam" role="group" aria-label="Kameraperspektiven">
+          <button class="dock-btn" data-cam="front" type="button" title="Frontansicht">Front</button>
+          <button class="dock-btn" data-cam="side" type="button" title="Seitenansicht">Seite</button>
+          <button class="dock-btn" data-cam="rear" type="button" title="Heckansicht">Heck</button>
+          <button class="dock-btn" data-cam="top" type="button" title="Draufsicht">Draufsicht</button>
+          <button class="dock-btn" data-cam="reset" type="button" title="Ansicht zurücksetzen">⟲</button>
+        </div>
+        <div class="dock-stats" aria-hidden="true">
+          <span id="stat-fps">– FPS</span>
+          <span id="stat-parts"></span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#daten" aria-label="Weiter zu den Fahrzeugdaten">↓</a>
+    </section>
+
+    <!-- ============ FAHRZEUGDATEN ============ -->
+    <section class="section" id="daten">
+      <div class="section-head reveal">
+        <p class="kicker">Das Fahrzeug</p>
+        <h2>Audi A3 8L · Facelift</h2>
+        <p class="lead">Gezeigtes Exemplar: <strong>1.9 TDI mit 81 kW (110 PS), Motorcode AHF/ASV, 5-Gang-Schaltgetriebe, Frontantrieb</strong> — eine der bekanntesten und langlebigsten Motorisierungen ihrer Zeit. Alle Daten stammen aus öffentlich zugänglichen Quellen (ADAC Autokatalog, Herstellerunteragen, technical specs databases); nicht verifizierte Werte sind gekennzeichnet.</p>
+      </div>
+      <div class="spec-grid reveal" id="spec-grid"><!-- von JS gefuellt --></div>
+      <div class="table-wrap reveal">
+        <h3>Modellpalette der ersten Generation (1996–2003)</h3>
+        <div class="table-scroll"><table id="engine-table"></table></div>
+        <p class="fineprint">Quellen: Wikipedia/A3-Freunde, ADAC, auto-data.net, guteautoschlechteauto.de. Vereinfachte Darstellung — keine verbindliche Reparaturanleitung.</p>
+      </div>
+    </section>
+
+    <!-- ============ BAUTEILE ============ -->
+    <section class="section section-dark" id="bauteile">
+      <div class="section-head reveal">
+        <p class="kicker">Interaktive Technical Explosion</p>
+        <h2>Alle Bauteile — einzeln erkundbar</h2>
+        <p class="lead">Wähle eine Baugruppe, um sie im 3D-Viewer zu isolieren, oder klicke ein Bauteil an, um Funktion, Position und technische Besonderheiten zu sehen. Der Explosionsregler im Viewer zerlegt das Fahrzeug stufenlos.</p>
+      </div>
+      <div class="groups-grid reveal" id="groups-grid"><!-- von JS gefuellt --></div>
+    </section>
+
+    <!-- ============ GALERIE ============ -->
+    <section class="section" id="galerie">
+      <div class="section-head reveal">
+        <p class="kicker">Bildstrecke</p>
+        <h2>Technische Visualisierungen</h2>
+        <p class="lead">Alle Bilder sind eigenständige Renderings aus dem prozedural 3D-Modell dieser Webseite (keine Fremdbilder). Klick zum Vergrößern.</p>
+      </div>
+      <div class="gallery reveal" id="gallery"><!-- von JS gefuellt --></div>
+      <div class="lightbox" id="lightbox" hidden>
+        <button class="lightbox-close" id="lightbox-close" aria-label="Galerie schließen">×</button>
+        <img id="lightbox-img" alt="" />
+        <p class="lightbox-cap" id="lightbox-cap"></p>
+      </div>
+    </section>
+
+    <!-- ============ VIDEO ============ -->
+    <section class="section section-dark" id="video">
+      <div class="section-head reveal">
+        <p class="kicker">Film</p>
+        <h2>Präsentation aus dem 3D-Modell</h2>
+        <p class="lead">Eine komplett eigene Aufzeichnung der Echtzeit-3D-Szene: Kamerafahrt, öffnen der Karosserieteile, stepweise Explosionszeichnung, Detailaufnahmen von Motor, Turbolader, Fahrwerk und Bremsen — und der Wiederzusammenbau. Ohne fremdes Material, ohne Lizenzkosten.</p>
+      </div>
+      <div class="video-wrap reveal">
+        <video id="promo-video" controls preload="none" playsinline poster="./assets/img/video-poster.webm" width="1280" height="720">
+          <source src="./assets/video/presentation.webm" type="video/webm" />
+          <source src="./assets/video/presentation.mp4" type="video/mp4" />
+          Dein Browser unterstützt keine HTML5-Videowiedergabe. <a href="./assets/video/presentation.mp4">MP4 herunterladen</a>.
+        </video>
+      </div>
+      <p class="fineprint reveal">Video: eigene Bildschirmaufzeichnung der WebGL-Echtzeitszene (Puppeteer + ffmpeg), Full-HD-Master und web-optimierte Version. 3D-Engine: Three.js (MIT-Lizenz).</p>
+    </section>
+
+    <!-- ============ TECHNIK ============ -->
+    <section class="section" id="technik">
+      <div class="section-head reveal">
+        <p class="kicker">Technik</p>
+        <h2>Der 1.9 TDI — warum ihn alle kennen</h2>
+        <p class="lead">Direct-Injection-Diesel mit Abgasturbolader: der 1.9 TDI gilt als einer der langlebigsten Vierzylinder überhaupt, viele Exemplare überdauern 300.000–400.000 km. Die folgende Übersicht ist eine vereinfachte Darstellung für die Visualisierung — keine Repaturanleitung.</p>
+      </div>
+      <div class="tech-grid reveal" id="tech-grid"><!-- von JS gefuellt --></div>
+      <div class="weak-wrap reveal">
+        <h3>Typische Schwachstellen (Bestandsanalyse)</h3>
+        <div class="weak-grid" id="weak-grid"><!-- von JS gefuellt --></div>
+        <p class="fineprint">Zusammengestellt aus Öffentlichkeitsquellen (A3-Freunde, motor-talk, guteautoschlechteauto.de, carwiki.de, audioledcar.com, what-breaks.com, carchecker.pro). Angaben ohne Gewähr, Kosten sind Grobwerte einer Independent-Werkstatt.</p>
+      </div>
+    </section>
+
+    <!-- ============ HISTORIE ============ -->
+    <section class="section section-dark" id="historie">
+      <div class="section-head reveal">
+        <p class="kicker">Historie</p>
+        <h2>Vom Debüt zum Premium-Kompakt</h2>
+      </div>
+      <ol class="timeline reveal" id="timeline"><!-- von JS gefuellt --></ol>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <p><strong>Hinweis:</strong> These is an independent technical visualization for educational and demonstrative purposes. It is not an official Audi website, not affiliated with Audi AG, and not a binding repair manual. "Audi" and "A3" are used descriptively to identify the vehicle depicted. All 3D models, images and the video on this page were created for this project (procedural Three.js model, own renders, own recording). Three.js is used under the MIT License.</p>
+        <p class="footer-meta">Projekt: <code>audi-a3-8l-experience</code> · Gebaut mit Three.js + Vite · Gehostet auf GitHub Pages (kostenlos) · Letzte Aktualisierung: <span id="build-date"></span></p>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "audi-a3-8l-experience",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interaktive technische 3D-Fahrzeugausstellung: Audi A3 8L Facelift (2000-2001), 1.9 TDI, Dreituerer. Unabhaengige Visualisierung.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "render:images": "node tools/render-images.mjs",
+    "record:video": "node tools/record-video.mjs",
+    "deploy": "node tools/deploy.mjs"
+  },
+  "dependencies": {
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0",
+    "vite": "^7.0.0"
+  }
+}
