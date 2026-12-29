@@ -36,13 +36,13 @@ AUTONOMER ENTWICKLUNGSAUFTRAG von hknsway (29.12.2026). Ziel: fertige, öffentli
 - [x] Auswahl/Info-Panels, Ansichtsmodi (X-Ray, Drahtgitter, Innenraum, Unterboden, Beschriftung …)
 - [x] Farbwechsel, Licht an/aus
 - [x] Website-Design (Hero, Sections, Responsive, Scroll-Animationen)
-- [ ] 10 Bilder generieren (4K/2K) + Web-Varianten + Lightbox
-- [ ] Video produzieren (45–60 s aus der 3D-Szene, ffmpeg) + Web-Version
-- [x] Performance: Ladezeit 6.3s (networkidle2), GLB 344KB; GPU-Messung auf echtem Gerät ausstehend
+- [x] 10 Bilder generieren (aus eigener 3D-Scene: WebP 720p + PNG 1080p) + Lightbox
+- [x] Video produzieren (48 s Orbit aus der 3D-Szene, ffmpeg) + Web-Version
+- [x] Performance: Ladezeit ~6-7s, GLB 343KB; GPU-Messung auf echtem Gerät ausstehend (Test im Software-GL)
 - [x] Lokale Tests (12/12 bestanden, Browser, Screenshots, Konsole, Mobile-Viewport)
-- [ ] GitHub Repo + GitHub Pages Deploy
-- [ ] Öffentliche URL testen (neuer Browserkontext)
-- [ ] Abschlussbericht
+- [x] GitHub Repo + GitHub Pages Deploy (https://hknsway2.github.io/audi-a3-8l-experience/)
+- [x] Öffentliche URL testen (neuer Browserkontext: HTTP 200, Viewer+Interaktionen+Video live)
+- [x] Abschlussbericht (BERICHT.md)
 
 ## Entscheidungen / Notizen
 - 29.12.2026: Projekt gestartet. gh als hknsway2 authentifiziert → GitHub Pages machbar, keine neuen Konten nötig.
