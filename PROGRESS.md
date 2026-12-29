@@ -1,6 +1,6 @@
 # PROGRESS – Audi A3 8L Interactive Experience
 
-> **AKTUELLER STAND (29.12.2026):** Website funktionsfaehig, **12/12 Tests bestanden** (Desktop+Mobile, keine Konsolenfehler). 3D-Aussenhaut aus Blender 5.3 als GLB (344 KB) integriert, ehrlich als „stilisierte Darstellung" gekennzeichnet. Alle Interaktionen (Explosion 0-100%, Teilauswahl, Ansichtsmodi, Farbwechsel, Licht, Türen/Haube/Heck) funktionieren. **Nächster Schritt: GitHub-Pages-Deploy + Galerie-Bilder + Video.**
+> **AKTUELLER STAND (29.12.2026):** **LIVE unter https://hknsway2.github.io/audi-a3-8l-experience/** (HTTP 200, Viewer lädt, Galerie-Bilder deployed). **12/12 Tests bestanden** (Desktop+Mobile, keine Konsolenfehler). 3D-Außenhaut aus Blender 5.3 als GLB (343 KB) integriert, ehrlich als „stilisierte Darstellung" gekennzeichnet. Alle Interaktionen (Explosion 0-100%, Teilauswahl, Ansichtsmodi, Farbwechsel, Licht, Türen/Haube/Heck) funktionieren. 10 Galerie-Bilder + Video-Poster aus eigener Scene gerendert. **Letzter Schritt: 48-s-Orbit-Video (läuft) + Abschlussbericht.**
 
 AUTONOMER ENTWICKLUNGSAUFTRAG von hknsway (29.12.2026). Ziel: fertige, öffentliche, interaktive 3D-Webseite über den Audi A3 8L Facelift (Bj. 2000–2001), Dreitürer, 1.9 TDI. Keine laufenden Kosten. Keine anderen KI-Modelle (Anweisung des Users → keine KI-Berater-Befragung, keine externen KIs).
 
