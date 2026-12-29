@@ -50,7 +50,7 @@ await page.evaluate(() => {
 await new Promise(r => setTimeout(r, 1200));
 
 for (const [name, setup] of CONFIGS) {
-  await page.evaluate(new Function('v', setup));
+  await page.evaluate(new Function('v', 'v = window.__viewer;' + setup));
   await new Promise(r => setTimeout(r, 1600)); // Tween/Rendering abwarten
   const canvas = await page.$('#canvas-container canvas');
   if (!canvas) { console.log('kein canvas für', name); continue; }
@@ -64,7 +64,7 @@ for (const [name, setup] of CONFIGS) {
 }
 
 // Video-Poster (ein repräsentativer Frame)
-await page.evaluate(new Function('v', `v.setCameraPreset('reset'); v.setExplode(0,true); v.setView('normal'); v.setColor('#c7ccd4');`));
+await page.evaluate(new Function('v', 'v = window.__viewer;' + `v.setCameraPreset('reset'); v.setExplode(0,true); v.setView('normal'); v.setColor('#c7ccd4');`));
 await new Promise(r => setTimeout(r, 1500));
 const canvas = await page.$('#canvas-container canvas');
 if (canvas) {

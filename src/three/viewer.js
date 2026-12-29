@@ -56,9 +56,14 @@ export function initViewer() {
       shell.traverse((o) => {
         if (!o.isMesh) return;
         o.castShadow = shadows; o.receiveShadow = shadows;
-        // Karosserie: shared Paint-/Glas-Material, damit Farbwechsel + Ansichtsmodi wirken
-        if (o.name === 'Karosserie' || o.name === 'Body') {
-          o.material = [car.M.paint, car.M.glass];
+        // Karosserie: shared Paint-/Glas-Material, damit Farbwechsel + Ansichtsmodi wirken.
+        // Der glTF-Exporter benennt die Primitives als "Karosserie_1" (Lack-Flächen) und
+        // "Karosserie_2" (Glas-Flächen) — an beide Namen anpassen, sonst bleibt der
+        // Farbwechsel auf der Blender-Hülle wirkungslos.
+        if (/^Karosserie_1/.test(o.name) || o.name === 'Karosserie' || o.name === 'Body') {
+          o.material = car.M.paint;
+        } else if (/^Karosserie_2/.test(o.name)) {
+          o.material = car.M.glass;
         }
         // Als interaktives Teil registrieren (Explosion + Auswahl)
         const wp = new THREE.Vector3(); o.getWorldPosition(wp);
